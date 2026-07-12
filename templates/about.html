@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineMatch - About Project</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar-custom">
+        <a href="/" class="nav-brand">
+            <i class="fas fa-film"></i> CineMatch
+        </a>
+        <div class="nav-links" id="navLinks">
+            <a href="/" class="nav-item">Home</a>
+            <a href="/recommend" class="nav-item">Recommendations</a>
+            <a href="/movies" class="nav-item">Browse Movies</a>
+            <a href="/about" class="nav-item active">About</a>
+        </div>
+        <div class="nav-controls">
+            <button class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Theme">
+                <i class="fas fa-sun"></i>
+            </button>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 900px;">
+        <!-- Card 1: Project Overview -->
+        <div class="glass-container">
+            <h2 style="font-size: 2.25rem; margin-bottom: 1.5rem; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block;">CineMatch – Movie Recommendation System</h2>
+            <p style="font-size: 1.1rem; line-height: 1.6; color: var(--text-muted); margin-bottom: 2rem;">
+                CineMatch is a machine learning-powered web application designed to help users discover movies tailored to their unique preferences. By evaluating a movie's features (such as genre, storyline, keywords, cast, and director), the system identifies and recommends movies that are content-wise most similar.
+            </p>
+
+            <div class="detail-section">
+                <h4 class="detail-section-title">Project Objective</h4>
+                <p style="line-height: 1.6; color: var(--text-muted);">
+                    To recommend highly relevant movies according to user selections and filters using content-based filtering algorithms, helping movie enthusiasts discover new titles in a sleek, cinematic, and user-friendly interface.
+                </p>
+            </div>
+        </div>
+
+        <!-- Card 2: How It Works & ML Algorithm -->
+        <div class="glass-container">
+            <h3 style="font-size: 1.75rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">How the Recommendation System Works</h3>
+            
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <div style="display: flex; gap: 1.25rem;">
+                    <div style="background: var(--accent-gradient); color: #fff; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">1</div>
+                    <div>
+                        <h5 style="font-size: 1.1rem; margin-bottom: 0.25rem;">Feature Combination</h5>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">
+                            For each movie, metadata attributes (<strong>Genre</strong>, <strong>Overview</strong>, <strong>Keywords</strong>, <strong>Cast</strong>, and <strong>Director</strong>) are combined into a single unified text string.
+                        </p>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1.25rem;">
+                    <div style="background: var(--accent-gradient); color: #fff; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">2</div>
+                    <div>
+                        <h5 style="font-size: 1.1rem; margin-bottom: 0.25rem;">TF-IDF Vectorization</h5>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">
+                            The text descriptions are converted into sparse numerical matrices using a <strong>TF-IDF Vectorizer</strong> (Term Frequency-Inverse Document Frequency), which calculates weight values for each word indicating its importance.
+                        </p>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1.25rem;">
+                    <div style="background: var(--accent-gradient); color: #fff; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">3</div>
+                    <div>
+                        <h5 style="font-size: 1.1rem; margin-bottom: 0.25rem;">Cosine Similarity Matching</h5>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">
+                            <strong>Cosine Similarity</strong> computes the cosine of the angle between vectors representing the user-selected movie and all other movies in the database. Movies with a high similarity percentage score closer to 1.0 (or 100%) are returned.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3: Technology Stack -->
+        <div class="glass-container">
+            <h3 style="font-size: 1.75rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">Technical Specifications</h3>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <div>
+                    <h5 style="color: var(--accent-cyan); margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.05em;">Machine Learning Core</h5>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem;">
+                        <li><i class="fab fa-python" style="color: var(--accent-purple); margin-right: 0.5rem;"></i> Python 3</li>
+                        <li><i class="fas fa-database" style="color: var(--accent-purple); margin-right: 0.5rem;"></i> Pandas & NumPy</li>
+                        <li><i class="fas fa-microchip" style="color: var(--accent-purple); margin-right: 0.5rem;"></i> Scikit-Learn (TF-IDF, Cosine Similarity)</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 style="color: var(--accent-cyan); margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.05em;">Web & Backend Stack</h5>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem;">
+                        <li><i class="fas fa-fire" style="color: var(--accent-purple); margin-right: 0.5rem;"></i> Flask Backend</li>
+                        <li><i class="fab fa-html5" style="color: var(--accent-purple); margin-right: 0.5rem;"></i> HTML5 Semantic Structure</li>
+                        <li><i class="fab fa-css3-alt" style="color: var(--accent-purple); margin-right: 0.5rem;"></i> Custom Glassmorphism CSS3</li>
+                        <li><i class="fab fa-js" style="color: var(--accent-purple); margin-right: 0.5rem;"></i> Vanilla JavaScript (AJAX & LocalStorage)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">
+            <i class="fas fa-film"></i> CineMatch
+        </div>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/recommend">Recommendations</a>
+            <a href="/movies">Browse Movies</a>
+            <a href="/about">About</a>
+        </div>
+        <p>&copy; 2026 CineMatch. Powered by TF-IDF & Cosine Similarity.</p>
+    </footer>
+
+    <!-- Custom Script -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

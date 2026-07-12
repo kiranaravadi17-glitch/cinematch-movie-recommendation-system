@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineMatch - Browse Movies</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar-custom">
+        <a href="/" class="nav-brand">
+            <i class="fas fa-film"></i> CineMatch
+        </a>
+        <div class="nav-links" id="navLinks">
+            <a href="/" class="nav-item">Home</a>
+            <a href="/recommend" class="nav-item">Recommendations</a>
+            <a href="/movies" class="nav-item active">Browse Movies</a>
+            <a href="/about" class="nav-item">About</a>
+        </div>
+        <div class="nav-controls">
+            <button class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Theme">
+                <i class="fas fa-sun"></i>
+            </button>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Title and Description -->
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <h2 style="font-size: 2.25rem; margin-bottom: 0.5rem; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block;">Browse Movie Library</h2>
+            <p style="color: var(--text-muted);">Explore all available movies in our machine learning catalog.</p>
+        </div>
+
+        <!-- Search and Filters Form -->
+        <div class="glass-container" style="padding: 1.5rem; margin-bottom: 2.5rem;">
+            <form method="GET" action="/movies" id="browseForm" class="filter-form">
+                <div class="form-row" style="grid-template-columns: 2fr 1fr 1fr 1fr;">
+                    <!-- Search input -->
+                    <div class="form-group">
+                        <label class="form-label" for="searchQuery">Search Title</label>
+                        <input type="text" id="searchQuery" name="q" class="form-input-custom" placeholder="Search by title..." value="{{ search_query }}">
+                    </div>
+
+                    <!-- Genre filter -->
+                    <div class="form-group">
+                        <label class="form-label" for="genreSelect">Genre</label>
+                        <select id="genreSelect" name="genre" class="form-input-custom" onchange="this.form.submit()">
+                            <option value="All">All Genres</option>
+                            {% for genre in genres %}
+                            <option value="{{ genre }}" {% if selected_genre == genre %}selected{% endif %}>{{ genre }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Year filter -->
+                    <div class="form-group">
+                        <label class="form-label" for="yearSelect">Release Year</label>
+                        <select id="yearSelect" name="year" class="form-input-custom" onchange="this.form.submit()">
+                            <option value="All">All Years</option>
+                            {% for year in years %}
+                            <option value="{{ year }}" {% if selected_year == year|string %}selected{% endif %}>{{ year }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Sorting -->
+                    <div class="form-group">
+                        <label class="form-label" for="sortSelect">Sort By</label>
+                        <select id="sortSelect" name="sort" class="form-input-custom" onchange="this.form.submit()">
+                            <option value="rating_desc" {% if selected_sort == 'rating_desc' %}selected{% endif %}>Rating (High to Low)</option>
+                            <option value="title_asc" {% if selected_sort == 'title_asc' %}selected{% endif %}>Alphabetical (A to Z)</option>
+                            <option value="title_desc" {% if selected_sort == 'title_desc' %}selected{% endif %}>Alphabetical (Z to A)</option>
+                            <option value="year_desc" {% if selected_sort == 'year_desc' %}selected{% endif %}>Release Year (Newest)</option>
+                            <option value="year_asc" {% if selected_sort == 'year_asc' %}selected{% endif %}>Release Year (Oldest)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1rem; text-align: right; display: flex; justify-content: flex-end; gap: 0.75rem;">
+                    <a href="/movies" class="btn-secondary-custom" style="padding: 0.6rem 1.5rem; font-size: 0.9rem;">
+                        <i class="fas fa-redo"></i> Reset Filters
+                    </a>
+                    <button type="submit" class="btn-primary-custom" style="padding: 0.6rem 1.5rem; font-size: 0.9rem;">
+                        <i class="fas fa-filter"></i> Apply Filters
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Movie Catalog Grid -->
+        {% if movies %}
+        <div class="movie-grid">
+            {% for movie in movies %}
+            <div class="movie-card">
+                <!-- CSS Movie Poster Gradient -->
+                <div class="movie-poster-placeholder">
+                    <div class="placeholder-header">
+                        <span class="placeholder-badge">{{ movie.genre.split(',')[0] }}</span>
+                        <span class="placeholder-rating"><i class="fas fa-star"></i> {{ "%.1f"|format(movie.rating) }}</span>
+                    </div>
+                    <div class="placeholder-body">
+                        <h4 class="placeholder-title">{{ movie.title }}</h4>
+                        <p class="placeholder-genre">{{ movie.genre }}</p>
+                    </div>
+                </div>
+                <div class="movie-card-body">
+                    <h4 class="movie-card-title">{{ movie.title }}</h4>
+                    <div class="movie-card-meta">
+                        <span><i class="fas fa-calendar-alt"></i> {{ movie.release_year }}</span>
+                        <span><i class="fas fa-star" style="color: #eab308;"></i> {{ "%.1f"|format(movie.rating) }}/10</span>
+                    </div>
+                    <p class="movie-card-desc">{{ movie.overview }}</p>
+                    <a href="/movie/{{ movie.movie_id }}" class="btn-primary-custom" style="width: 100%; justify-content: center; font-size: 0.9rem; padding: 0.6rem 1rem;">
+                        View Details <i class="fas fa-chevron-right"></i>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <!-- Empty State -->
+        <div class="empty-state" style="display: flex;">
+            <i class="fas fa-search-minus"></i>
+            <h3 class="empty-state-title">No Movies Found</h3>
+            <p class="empty-state-subtitle">We couldn't find any movies matching your search query or filters. Try adjusting them!</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">
+            <i class="fas fa-film"></i> CineMatch
+        </div>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/recommend">Recommendations</a>
+            <a href="/movies">Browse Movies</a>
+            <a href="/about">About</a>
+        </div>
+        <p>&copy; 2026 CineMatch. Powered by TF-IDF & Cosine Similarity.</p>
+    </footer>
+
+    <!-- Custom Script -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

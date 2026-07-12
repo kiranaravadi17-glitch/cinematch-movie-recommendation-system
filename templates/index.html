@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineMatch - Movie Recommendation System</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar-custom">
+        <a href="/" class="nav-brand">
+            <i class="fas fa-film"></i> CineMatch
+        </a>
+        <div class="nav-links" id="navLinks">
+            <a href="/" class="nav-item active">Home</a>
+            <a href="/recommend" class="nav-item">Recommendations</a>
+            <a href="/movies" class="nav-item">Browse Movies</a>
+            <a href="/about" class="nav-item">About</a>
+        </div>
+        <div class="nav-controls">
+            <button class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Theme">
+                <i class="fas fa-sun"></i>
+            </button>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content (Hero Section) -->
+    <main class="hero">
+        <h1 class="hero-title">Discover Movies<br>You’ll Love</h1>
+        <p class="hero-subtitle">Get personalized movie recommendations powered by Machine Learning. Find similar titles, explore detailed information, and filter by genre or ratings.</p>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+            <a href="/recommend" class="btn-primary-custom">
+                <i class="fas fa-wand-magic-sparkles"></i> Get Recommendations
+            </a>
+            <a href="/movies" class="btn-secondary-custom">
+                <i class="fas fa-search"></i> Browse Library
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">
+            <i class="fas fa-film"></i> CineMatch
+        </div>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/recommend">Recommendations</a>
+            <a href="/movies">Browse Movies</a>
+            <a href="/about">About</a>
+        </div>
+        <p>&copy; 2026 CineMatch. Powered by TF-IDF & Cosine Similarity.</p>
+    </footer>
+
+    <!-- Custom Script -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

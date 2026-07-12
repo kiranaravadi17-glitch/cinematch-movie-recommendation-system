@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineMatch - Recommendations</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar-custom">
+        <a href="/" class="nav-brand">
+            <i class="fas fa-film"></i> CineMatch
+        </a>
+        <div class="nav-links" id="navLinks">
+            <a href="/" class="nav-item">Home</a>
+            <a href="/recommend" class="nav-item active">Recommendations</a>
+            <a href="/movies" class="nav-item">Browse Movies</a>
+            <a href="/about" class="nav-item">About</a>
+        </div>
+        <div class="nav-controls">
+            <button class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Theme">
+                <i class="fas fa-sun"></i>
+            </button>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Form Container -->
+        <div class="glass-container" style="text-align: center;">
+            <h2 style="font-size: 2rem; margin-bottom: 0.75rem; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block;">Get Recommendations</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Find movies similar to your favorites using content-based filtering.</p>
+            
+            <form id="recommendForm" class="filter-form">
+                <div class="form-row">
+                    <!-- Searchable Input with Suggestions -->
+                    <div class="form-group">
+                        <label class="form-label" for="movieInput">Movie Title</label>
+                        <div class="autocomplete-container">
+                            <div class="search-input-wrapper">
+                                <input type="text" id="movieInput" class="form-input-custom" placeholder="Type a movie title (e.g. Inception)..." autocomplete="off" required>
+                                <button type="button" class="clear-search-btn" id="clearSearchBtn" title="Clear search">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="autocomplete-suggestions" id="suggestionsBox" style="display: none;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Genre Selection -->
+                    <div class="form-group">
+                        <label class="form-label" for="genreFilter">Genre Filter</label>
+                        <select id="genreFilter" class="form-input-custom">
+                            <option value="All">All Genres</option>
+                            {% for genre in genres %}
+                            <option value="{{ genre }}">{{ genre }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Min Rating Selection -->
+                    <div class="form-group">
+                        <label class="form-label" for="ratingFilter">Minimum Rating</label>
+                        <select id="ratingFilter" class="form-input-custom">
+                            <option value="0.0">Any Rating</option>
+                            <option value="9.0">9.0+ Excellent</option>
+                            <option value="8.0">8.0+ Great</option>
+                            <option value="7.0">7.0+ Good</option>
+                            <option value="6.0">6.0+ Above Average</option>
+                        </select>
+                    </div>
+
+                    <!-- Number of Recommendations -->
+                    <div class="form-group">
+                        <label class="form-label" for="countFilter">Recommendations Count</label>
+                        <select id="countFilter" class="form-input-custom">
+                            <option value="5">5 Movies</option>
+                            <option value="10">10 Movies</option>
+                            <option value="15">15 Movies</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Action Button -->
+                <div style="margin-top: 1.5rem; text-align: right;">
+                    <button type="submit" class="btn-primary-custom" id="submitBtn">
+                        <i class="fas fa-cog"></i> Recommend Movies
+                    </button>
+                </div>
+            </form>
+
+            <!-- Recently Searches chips -->
+            <div class="recent-searches" style="display: none;">
+                <span class="recent-title"><i class="fas fa-history"></i> Recent:</span>
+                <div id="recentList" style="display: flex; gap: 0.5rem; flex-wrap: wrap;"></div>
+            </div>
+        </div>
+
+        <!-- Loader Spinner -->
+        <div class="loader-container" id="loader">
+            <div class="loader-spinner"></div>
+            <p class="loader-text">Analyzing features and computing similarity scores...</p>
+        </div>
+
+        <!-- Empty State (No recommendations) -->
+        <div class="empty-state" id="emptyState">
+            <i class="fas fa-film"></i>
+            <h3 class="empty-state-title">No Recommendations Yet</h3>
+            <p class="empty-state-subtitle">Enter a movie above and hit "Recommend Movies" to start!</p>
+        </div>
+
+        <!-- Results Grid -->
+        <div class="movie-grid" id="recommendationsContainer" style="display: none;">
+            <!-- Rendered Dynamically via script.js -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">
+            <i class="fas fa-film"></i> CineMatch
+        </div>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/recommend">Recommendations</a>
+            <a href="/movies">Browse Movies</a>
+            <a href="/about">About</a>
+        </div>
+        <p>&copy; 2026 CineMatch. Powered by TF-IDF & Cosine Similarity.</p>
+    </footer>
+
+    <!-- Custom Script -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

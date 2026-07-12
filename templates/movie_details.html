@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineMatch - {{ movie.title }}</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar-custom">
+        <a href="/" class="nav-brand">
+            <i class="fas fa-film"></i> CineMatch
+        </a>
+        <div class="nav-links" id="navLinks">
+            <a href="/" class="nav-item">Home</a>
+            <a href="/recommend" class="nav-item">Recommendations</a>
+            <a href="/movies" class="nav-item active">Browse Movies</a>
+            <a href="/about" class="nav-item">About</a>
+        </div>
+        <div class="nav-controls">
+            <button class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Theme">
+                <i class="fas fa-sun"></i>
+            </button>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Movie Details Card -->
+        <div class="glass-container">
+            <div class="detail-grid">
+                <!-- Movie Poster Placeholder -->
+                <div class="movie-poster-placeholder" style="max-height: 480px;">
+                    <div class="placeholder-header">
+                        <span class="placeholder-badge">{{ movie.genre.split(',')[0] }}</span>
+                        <span class="placeholder-rating"><i class="fas fa-star"></i> {{ "%.1f"|format(movie.rating) }}</span>
+                    </div>
+                    <div class="placeholder-body">
+                        <h4 class="placeholder-title" style="font-size: 1.6rem;">{{ movie.title }}</h4>
+                        <p class="placeholder-genre">{{ movie.genre }}</p>
+                    </div>
+                </div>
+
+                <!-- Movie Info -->
+                <div class="detail-info">
+                    <h2 class="detail-title">{{ movie.title }}</h2>
+                    
+                    <div class="detail-meta">
+                        <span class="rating-badge"><i class="fas fa-star"></i> {{ "%.1f"|format(movie.rating) }}</span>
+                        <span><i class="fas fa-calendar-alt"></i> {{ movie.release_year }}</span>
+                        <span><i class="fas fa-folder"></i> {{ movie.genre }}</span>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4 class="detail-section-title">Overview</h4>
+                        <p style="line-height: 1.6; color: var(--text-muted);">{{ movie.overview }}</p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4 class="detail-section-title">Director</h4>
+                        <p style="font-weight: 500;">{{ movie.director }}</p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4 class="detail-section-title">Main Cast</h4>
+                        <div class="tag-container">
+                            {% for actor in cast %}
+                            <span class="tag"><i class="fas fa-user"></i> {{ actor }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    {% if keywords %}
+                    <div class="detail-section">
+                        <h4 class="detail-section-title">Keywords</h4>
+                        <div class="tag-container">
+                            {% for keyword in keywords %}
+                            <span class="tag"><i class="fas fa-hashtag"></i> {{ keyword }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Similar Movies (You May Also Like) -->
+        <div style="margin-top: 4rem;">
+            <h3 style="font-size: 1.75rem; margin-bottom: 0.5rem; font-family: var(--font-heading);">You May Also Like</h3>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Discover similar movies based on story keywords, genre, and cast.</p>
+
+            {% if recommendations %}
+            <div class="movie-grid">
+                {% for rec in recommendations %}
+                <div class="movie-card">
+                    <div class="movie-poster-placeholder">
+                        <div class="placeholder-header">
+                            <span class="placeholder-badge">{{ rec.genre.split(',')[0] }}</span>
+                            <span class="placeholder-rating"><i class="fas fa-star"></i> {{ "%.1f"|format(rec.rating) }}</span>
+                        </div>
+                        <div class="placeholder-body">
+                            <h4 class="placeholder-title">{{ rec.title }}</h4>
+                            <p class="placeholder-genre">{{ rec.genre }}</p>
+                        </div>
+                    </div>
+                    <div class="movie-card-body">
+                        <h4 class="movie-card-title">{{ rec.title }}</h4>
+                        <div class="movie-card-meta">
+                            <span><i class="fas fa-calendar-alt"></i> {{ rec.release_year }}</span>
+                            <span><i class="fas fa-star" style="color: #eab308;"></i> {{ "%.1f"|format(rec.rating) }}/10</span>
+                        </div>
+                        <p class="movie-card-desc">{{ rec.overview }}</p>
+                        <div class="movie-card-similarity">
+                            Similarity Score: <span class="similarity-value">{{ rec.similarity_percentage }}%</span>
+                        </div>
+                        <a href="/movie/{{ rec.movie_id }}" class="btn-primary-custom" style="width: 100%; justify-content: center; font-size: 0.9rem; padding: 0.6rem 1rem;">
+                            View Details <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p style="color: var(--text-muted); font-style: italic;">No similar movies found in our records.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">
+            <i class="fas fa-film"></i> CineMatch
+        </div>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/recommend">Recommendations</a>
+            <a href="/movies">Browse Movies</a>
+            <a href="/about">About</a>
+        </div>
+        <p>&copy; 2026 CineMatch. Powered by TF-IDF & Cosine Similarity.</p>
+    </footer>
+
+    <!-- Custom Script -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
